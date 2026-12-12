@@ -11,7 +11,7 @@ Team Tomnuk70 used Claude (Anthropic, model Claude Opus 5.5) through Claude Code
 The team reviewed, ran and takes responsibility for all code and explanations.
 
 ## Pre-existing components
-- Next.js, React, TypeScript, `server-only` (open-source frameworks, unmodified).
+- Next.js, React, TypeScript, `server-only`, `qrcode`, `jsqr`; Lucide icon paths (ISC) in the scanner (open-source frameworks, unmodified).
 - Noto Sans Khmer font (Google Fonts, SIL Open Font License), self-hosted through `next/font`.
 - No code from before the event was reused.
 

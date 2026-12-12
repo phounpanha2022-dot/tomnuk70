@@ -1,0 +1,300 @@
+From 79f7dbadd3c32879f8750bc44e6d6daf39d5d6d8 Mon Sep 17 00:00:00 2001
+From: Team Tomnuk70 <tomnuk70@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 09:57:41 +0000
+Subject: [PATCH] QR scanner on the home page: upload photo or live camera,
+ decoded on-device with jsQR
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AWfgco5Z2FqDTJskcCpuNF
+---
+ app/globals.css        | 10 +++++
+ app/page.tsx           |  2 +
+ components/Scanner.tsx | 92 ++++++++++++++++++++++++++++++++++++++++++
+ docs/ai-declaration.md |  2 +-
+ lib/qr-decode.ts       | 20 +++++++++
+ lib/scan.test.ts       | 23 +++++++++++
+ lib/scan.ts            | 27 +++++++++++++
+ package-lock.json      |  7 ++++
+ package.json           |  1 +
+ 9 files changed, 183 insertions(+), 1 deletion(-)
+ create mode 100644 components/Scanner.tsx
+ create mode 100644 lib/qr-decode.ts
+ create mode 100644 lib/scan.test.ts
+ create mode 100644 lib/scan.ts
+
+diff --git a/app/globals.css b/app/globals.css
+index 63e9382..accc18f 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -78,3 +78,13 @@ main > * { min-width: 0; }
+ .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+ .qr-card { display: grid; gap: 4px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+ .qr svg { width: 100%; height: auto; display: block; }
++.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
++.scan-actions { display: flex; flex-wrap: wrap; gap: 10px; }
++.action-button { display: inline-flex; flex: 1 1 160px; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; border: 1px solid var(--accent); }
++.action-button--primary { background: var(--accent); color: #fff; }
++.action-button--secondary { background: var(--card); color: var(--accent); }
++#photo-input:focus-visible + label, .action-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
++.scan-message { margin: 8px 0 0; }
++.camera { border: 0; border-radius: 16px; padding: 12px; width: min(92vw, 480px); text-align: center; }
++.camera::backdrop { background: rgba(0, 0, 0, .7); }
++.camera video { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 3 / 4; object-fit: cover; }
+diff --git a/app/page.tsx b/app/page.tsx
+index 4db99ba..15bfd44 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,5 +1,6 @@
+ import Link from "next/link";
+ import { CheckForm } from "@/components/CheckForm.tsx";
++import { Scanner } from "@/components/Scanner.tsx";
+ import { openExchange } from "@/lib/camdx/config.ts";
+ import { getMessages } from "@/lib/i18n/server.ts";
+ 
+@@ -11,6 +12,7 @@ export default async function Home() {
+   return (
+     <>
+       <p className="tagline">{t.appTagline}</p>
++      <Scanner />
+       <CheckForm />
+       <h2>{t.tryThese}</h2>
+       <ul className="demo-list">
+diff --git a/components/Scanner.tsx b/components/Scanner.tsx
+new file mode 100644
+index 0000000..06ebaed
+--- /dev/null
++++ b/components/Scanner.tsx
+@@ -0,0 +1,92 @@
++"use client";
++import { useRouter } from "next/navigation";
++import { useEffect, useRef, useState, type ChangeEvent } from "react";
++import { decodeQr } from "@/lib/qr-decode.ts";
++import { checkPath, parseScan } from "@/lib/scan.ts";
++
++const SCAN_INTERVAL_MS = 300;
++
++/** Icons from Lucide (ISC licence). */
++const UploadIcon = () => (
++  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
++    <path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
++  </svg>
++);
++const CameraIcon = () => (
++  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
++    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" />
++  </svg>
++);
++
++/** Scan a product QR from a photo or the live camera, then open its check. Images never leave the device. */
++export function Scanner() {
++  const router = useRouter();
++  const dialog = useRef<HTMLDialogElement>(null);
++  const video = useRef<HTMLVideoElement>(null);
++  const stream = useRef<MediaStream | null>(null);
++  const [message, setMessage] = useState<string | null>(null);
++
++  /** Opens the check if the payload is one of ours; true if it was. */
++  function openIfOurs(payload: string | null) {
++    const target = payload === null ? null : parseScan(payload);
++    if (target) router.push(checkPath(target));
++    return target !== null;
++  }
++
++  function stopCamera() {
++    stream.current?.getTracks().forEach((track) => track.stop());
++    stream.current = null;
++    dialog.current?.close();
++  }
++  useEffect(() => stopCamera, []);
++
++  async function onPhoto(event: ChangeEvent<HTMLInputElement>) {
++    const file = event.target.files?.[0];
++    event.target.value = "";
++    if (!file) return;
++    setMessage("Reading photo…");
++    try {
++      const found = openIfOurs(decodeQr(await createImageBitmap(file)));
++      setMessage(found ? null : "No Tomnuk70 product code found in this photo. Try a closer, sharper shot.");
++    } catch {
++      setMessage("Couldn't open this photo. Try a JPG or PNG, or use the camera.");
++    }
++  }
++
++  async function openCamera() {
++    setMessage(null);
++    try {
++      stream.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
++    } catch {
++      return setMessage("Camera not available. Allow camera access, or use Upload photo.");
++    }
++    dialog.current?.showModal();
++    const el = video.current!;
++    el.srcObject = stream.current;
++    await el.play();
++    const tick = () => {
++      if (!stream.current) return;
++      if (el.readyState >= 2 && openIfOurs(decodeQr(el))) return stopCamera();
++      setTimeout(tick, SCAN_INTERVAL_MS);
++    };
++    tick();
++  }
++
++  return (
++    <section className="scanner">
++      <div className="scan-actions">
++        <input id="photo-input" type="file" accept="image/*,.heic,.heif" className="sr-only" onChange={onPhoto} />
++        <label htmlFor="photo-input" className="action-button action-button--primary"><UploadIcon />Upload photo</label>
++        <button type="button" aria-haspopup="dialog" className="action-button action-button--secondary" onClick={openCamera}>
++          <CameraIcon />Use camera
++        </button>
++      </div>
++      {message && <p className="muted scan-message" role="status">{message}</p>}
++      <dialog ref={dialog} className="camera" onCancel={stopCamera} aria-label="Scan a product QR code">
++        <video ref={video} playsInline muted />
++        <p>Point at the QR code on the pack.</p>
++        <button type="button" className="action-button action-button--secondary" onClick={stopCamera}>Cancel</button>
++      </dialog>
++    </section>
++  );
++}
+diff --git a/docs/ai-declaration.md b/docs/ai-declaration.md
+index 5f0f443..6d7654d 100644
+--- a/docs/ai-declaration.md
++++ b/docs/ai-declaration.md
+@@ -11,7 +11,7 @@ Team Tomnuk70 used Claude (Anthropic, model Claude Opus 5.5) through Claude Code
+ The team reviewed, ran and takes responsibility for all code and explanations.
+ 
+ ## Pre-existing components
+-- Next.js, React, TypeScript, `server-only`, `qrcode` (open-source frameworks, unmodified).
++- Next.js, React, TypeScript, `server-only`, `qrcode`, `jsqr`; Lucide icon paths (ISC) in the scanner (open-source frameworks, unmodified).
+ - Noto Sans Khmer font (Google Fonts, SIL Open Font License), self-hosted through `next/font`.
+ - No code from before the event was reused.
+ 
+diff --git a/lib/qr-decode.ts b/lib/qr-decode.ts
+new file mode 100644
+index 0000000..995bc60
+--- /dev/null
++++ b/lib/qr-decode.ts
+@@ -0,0 +1,20 @@
++// Browser-only QR decoding with jsQR, so every browser (including iPhone Safari and Firefox) behaves the same.
++import jsQR from "jsqr";
++
++const MAX_SIDE = 1024;
++let canvas: HTMLCanvasElement | undefined;
++
++/** The QR payload in a photo or the current video frame, or null. Pixels stay on the device. */
++export function decodeQr(source: ImageBitmap | HTMLVideoElement): string | null {
++  const width = source instanceof HTMLVideoElement ? source.videoWidth : source.width;
++  const height = source instanceof HTMLVideoElement ? source.videoHeight : source.height;
++  if (!width || !height) return null;
++  const scale = Math.min(1, MAX_SIDE / Math.max(width, height));
++  canvas ??= document.createElement("canvas");
++  canvas.width = Math.round(width * scale);
++  canvas.height = Math.round(height * scale);
++  const context = canvas.getContext("2d", { willReadFrequently: true })!;
++  context.drawImage(source, 0, 0, canvas.width, canvas.height);
++  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
++  return jsQR(data, canvas.width, canvas.height)?.data ?? null;
++}
+diff --git a/lib/scan.test.ts b/lib/scan.test.ts
+new file mode 100644
+index 0000000..3e554c1
+--- /dev/null
++++ b/lib/scan.test.ts
+@@ -0,0 +1,23 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { checkPath, parseScan } from "./scan.ts";
++
++test("reads a Tomnuk70 link from any host", () => {
++  assert.deepEqual(parseScan("http://localhost:3070/check?product=PROD-0002&batch=BATCH-0003"),
++    { product: "PROD-0002", batch: "BATCH-0003" });
++  assert.deepEqual(parseScan("https://tomnuk70.vercel.app/check?product=PROD-0003"), { product: "PROD-0003", batch: undefined });
++});
++
++test("reads a bare code with an optional batch", () => {
++  assert.deepEqual(parseScan(" prod-0001 BATCH-0001 "), { product: "PROD-0001", batch: "BATCH-0001" });
++  assert.deepEqual(parseScan("PROD-0004"), { product: "PROD-0004", batch: undefined });
++});
++
++test("rejects codes that are not product codes", () => {
++  assert.equal(parseScan("https://example.com/menu"), null);
++  assert.equal(parseScan("hello world"), null);
++});
++
++test("builds the check link", () => {
++  assert.equal(checkPath({ product: "PROD-0002", batch: "BATCH-0003" }), "/check?product=PROD-0002&batch=BATCH-0003");
++});
+diff --git a/lib/scan.ts b/lib/scan.ts
+new file mode 100644
+index 0000000..d2fa85b
+--- /dev/null
++++ b/lib/scan.ts
+@@ -0,0 +1,27 @@
++/** What a scanned code asks us to check. */
++export interface ScanTarget {
++  product: string;
++  batch?: string;
++}
++
++const CODE = /^[A-Z][A-Z0-9-]*-\d{4}$/;
++
++/**
++ * Reads a QR payload: either a Tomnuk70 check link (any host, so printed codes survive a domain change)
++ * or a bare "PRODUCT-CODE [BATCH]" as a maker might print on a pack. Anything else is not ours.
++ */
++export function parseScan(payload: string): ScanTarget | null {
++  const text = payload.trim();
++  try {
++    const url = new URL(text);
++    const product = url.searchParams.get("product");
++    return product ? { product, batch: url.searchParams.get("batch") || undefined } : null;
++  } catch {
++    const [product, batch] = text.toUpperCase().split(/[\s,;|]+/);
++    if (!product || !CODE.test(product)) return null;
++    return { product, batch: batch && CODE.test(batch) ? batch : undefined };
++  }
++}
++
++export const checkPath = ({ product, batch }: ScanTarget) =>
++  `/check?${new URLSearchParams({ product, ...(batch && { batch }) })}`;
+diff --git a/package-lock.json b/package-lock.json
+index 9a65c10..69bda93 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -8,6 +8,7 @@
+       "name": "tomnuk70",
+       "version": "0.1.0",
+       "dependencies": {
++        "jsqr": "^1.4.0",
+         "next": "^16.5.1",
+         "qrcode": "^1.5.4",
+         "react": "^19.3.1",
+@@ -1389,6 +1390,12 @@
+         "node": ">=8"
+       }
+     },
++    "node_modules/jsqr": {
++      "version": "1.4.0",
++      "resolved": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
++      "integrity": "sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==",
++      "license": "Apache-2.0"
++    },
+     "node_modules/locate-path": {
+       "version": "5.0.0",
+       "resolved": "https://registry.npmjs.org/locate-path/-/locate-path-5.0.0.tgz",
+diff --git a/package.json b/package.json
+index db7532c..1410671 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "capture": "node --env-file=.env.local scripts/capture.ts"
+   },
+   "dependencies": {
++    "jsqr": "^1.4.0",
+     "next": "^16.5.1",
+     "qrcode": "^1.5.4",
+     "react": "^19.3.1",
+-- 
+2.43.0
+

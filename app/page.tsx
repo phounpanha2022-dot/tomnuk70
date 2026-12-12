@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckForm } from "@/components/CheckForm.tsx";
+import { Scanner } from "@/components/Scanner.tsx";
 import { openExchange } from "@/lib/camdx/config.ts";
 import { getMessages } from "@/lib/i18n/server.ts";
 
@@ -11,6 +12,7 @@ export default async function Home() {
   return (
     <>
       <p className="tagline">{t.appTagline}</p>
+      <Scanner />
       <CheckForm />
       <h2>{t.tryThese}</h2>
       <ul className="demo-list">

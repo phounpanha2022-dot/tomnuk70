@@ -34,6 +34,8 @@ Live sandbox: set `CAMDX_MODE=live` and `CAMDX_TOKEN` in `.env.local` (never com
 | `/check?product=PROD-0005&batch=BATCH-0005` | Do not buy: expired batch |
 | `/check?product=FAKE-9999` | Do not buy: not in the register |
 
+Printable QR codes for every scenario: `/demo` (open it on the deployed site so phones can reach it).
+
 Recall Radar sample: open `/shop` and click "Try a sample shop".
 
 ## Project layout
@@ -48,6 +50,7 @@ lib/radar.ts         stock-list parsing and scanning
 lib/report.ts        report + consent builder
 lib/privacy/         declared purposes
 data/fixtures/       SIMULATED offline records (or `npm run capture` output)
+lib/demo.ts          pitch scenarios behind /demo QR codes
 docs/                architecture.md, ai-declaration.md, deck-outline.md
 ```
 
