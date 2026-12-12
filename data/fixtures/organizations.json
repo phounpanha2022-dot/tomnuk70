@@ -1,0 +1,126 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "ORGANIZATION-0001",
+   "legal_name": "Ministry of Economy and Finance (simulated record)",
+   "kind": "GOVERNMENT",
+   "company_registration_number": "CO-0001",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info1@company.example",
+   "owner_id": "PERSON-0001"
+  },
+  {
+   "id": "ORGANIZATION-0002",
+   "legal_name": "Ministry of Industry, Science, Technology and Innovation (simulated record)",
+   "kind": "GOVERNMENT",
+   "company_registration_number": "CO-0002",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info2@company.example",
+   "owner_id": "PERSON-0002"
+  },
+  {
+   "id": "ORGANIZATION-0003",
+   "legal_name": "Ministry of Commerce (simulated record)",
+   "kind": "GOVERNMENT",
+   "company_registration_number": "CO-0003",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info3@company.example",
+   "owner_id": "PERSON-0003"
+  },
+  {
+   "id": "ORGANIZATION-0014",
+   "legal_name": "Kampot Spice Cooperative",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0014",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info14@company.example",
+   "owner_id": "PERSON-0014"
+  },
+  {
+   "id": "ORGANIZATION-0015",
+   "legal_name": "Mekong Import Trading Co., Ltd.",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0015",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info15@company.example",
+   "owner_id": "PERSON-0015"
+  },
+  {
+   "id": "ORGANIZATION-0016",
+   "legal_name": "Tonle Sap Fish Sauce Co., Ltd.",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0016",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info16@company.example",
+   "owner_id": "PERSON-0016"
+  },
+  {
+   "id": "ORGANIZATION-0017",
+   "legal_name": "Kampong Speu Palm Sugar Community",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0017",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info17@company.example",
+   "owner_id": "PERSON-0017"
+  },
+  {
+   "id": "ORGANIZATION-0018",
+   "legal_name": "Lucky Corner Mart",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0018",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info18@company.example",
+   "owner_id": "PERSON-0018"
+  },
+  {
+   "id": "ORGANIZATION-0021",
+   "legal_name": "Golden Valley Dairy Ltd.",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0021",
+   "area_id": "GEO-AREA-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info21@company.example",
+   "owner_id": "PERSON-0021"
+  },
+  {
+   "id": "ORGANIZATION-0030",
+   "legal_name": "Bright Glow Beauty Trading",
+   "kind": "BUSINESS",
+   "company_registration_number": "CO-0030",
+   "area_id": "GEO-AREA-0001",
+   "status": "INACTIVE",
+   "source_owner_id": "ORGANIZATION-0003",
+   "company_telephone_number": "+855 12 000 000",
+   "company_email": "info30@company.example",
+   "owner_id": "PERSON-0030"
+  }
+ ]
+}

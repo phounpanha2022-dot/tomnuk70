@@ -1,0 +1,66 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "LICENSE-0001",
+   "holder_type": "PRODUCT",
+   "holder_id": "PRODUCT-0001",
+   "license_type": "PRODUCT",
+   "license_number": "LIC-0001",
+   "issued_date": "2024-01-01",
+   "expiry_date": "2027-12-31",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0002",
+   "issuing_authority_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "LICENSE-0002",
+   "holder_type": "PRODUCT",
+   "holder_id": "PRODUCT-0002",
+   "license_type": "PRODUCT",
+   "license_number": "LIC-0002",
+   "issued_date": "2024-01-01",
+   "expiry_date": "2027-06-30",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0002",
+   "issuing_authority_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "LICENSE-0003",
+   "holder_type": "PRODUCT",
+   "holder_id": "PRODUCT-0003",
+   "license_type": "PRODUCT",
+   "license_number": "LIC-0003",
+   "issued_date": "2024-01-01",
+   "expiry_date": "2027-01-01",
+   "status": "REVOKED",
+   "source_owner_id": "ORGANIZATION-0002",
+   "issuing_authority_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "LICENSE-0004",
+   "holder_type": "PRODUCT",
+   "holder_id": "PRODUCT-0004",
+   "license_type": "PRODUCT",
+   "license_number": "LIC-0004",
+   "issued_date": "2024-01-01",
+   "expiry_date": "2026-10-31",
+   "status": "EXPIRED",
+   "source_owner_id": "ORGANIZATION-0002",
+   "issuing_authority_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "LICENSE-0005",
+   "holder_type": "PRODUCT",
+   "holder_id": "PRODUCT-0005",
+   "license_type": "PRODUCT",
+   "license_number": "LIC-0005",
+   "issued_date": "2024-01-01",
+   "expiry_date": "2028-01-31",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0002",
+   "issuing_authority_id": "ORGANIZATION-0002"
+  }
+ ]
+}

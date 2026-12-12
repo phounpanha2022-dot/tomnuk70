@@ -1,0 +1,162 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "COMMERCIAL-DOCUMENT-0001",
+   "document_type": "INVOICE",
+   "document_ref": "INV-0001",
+   "supplier_id": "ORGANIZATION-0014",
+   "buyer_id": "ORGANIZATION-0018",
+   "issued_on": "2026-09-02",
+   "currency": "USD",
+   "lines": [
+    {
+     "line_no": 1,
+     "description": "Kampot black pepper, 100 g",
+     "quantity": 200,
+     "unit_price": "3.00",
+     "net_amount": "600.00"
+    }
+   ],
+   "net_amount": "600.00",
+   "tax_amount": "60.00",
+   "total_amount": "660.00",
+   "status": "VERIFIED",
+   "source_owner_id": "ORGANIZATION-0001",
+   "issuer_id": "ORGANIZATION-0014",
+   "verification_authority_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "COMMERCIAL-DOCUMENT-0002",
+   "document_type": "DELIVERY_NOTE",
+   "document_ref": "DN-0002",
+   "supplier_id": "ORGANIZATION-0014",
+   "buyer_id": "ORGANIZATION-0018",
+   "issued_on": "2026-09-03",
+   "currency": "USD",
+   "lines": [
+    {
+     "line_no": 1,
+     "description": "Kampot black pepper, 100 g",
+     "quantity": 200,
+     "unit_price": "3.00",
+     "net_amount": "600.00"
+    }
+   ],
+   "net_amount": "600.00",
+   "tax_amount": "60.00",
+   "total_amount": "660.00",
+   "status": "VERIFIED",
+   "source_owner_id": "ORGANIZATION-0001",
+   "issuer_id": "ORGANIZATION-0014",
+   "verification_authority_id": "ORGANIZATION-0001",
+   "related_document_ids": [
+    "COMMERCIAL-DOCUMENT-0001"
+   ]
+  },
+  {
+   "id": "COMMERCIAL-DOCUMENT-0003",
+   "document_type": "INVOICE",
+   "document_ref": "INV-0003",
+   "supplier_id": "ORGANIZATION-0021",
+   "buyer_id": "ORGANIZATION-0015",
+   "issued_on": "2026-06-20",
+   "currency": "USD",
+   "lines": [
+    {
+     "line_no": 1,
+     "description": "Infant formula stage 1, 400 g",
+     "quantity": 1000,
+     "unit_price": "9.00",
+     "net_amount": "9000.00"
+    }
+   ],
+   "net_amount": "9000.00",
+   "tax_amount": "900.00",
+   "total_amount": "9900.00",
+   "status": "VERIFIED",
+   "source_owner_id": "ORGANIZATION-0001",
+   "issuer_id": "ORGANIZATION-0021",
+   "verification_authority_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "COMMERCIAL-DOCUMENT-0004",
+   "document_type": "INVOICE",
+   "document_ref": "INV-0004",
+   "supplier_id": "ORGANIZATION-0015",
+   "buyer_id": "ORGANIZATION-0018",
+   "issued_on": "2026-07-05",
+   "currency": "USD",
+   "lines": [
+    {
+     "line_no": 1,
+     "description": "Infant formula stage 1, 400 g",
+     "quantity": 120,
+     "unit_price": "12.00",
+     "net_amount": "1440.00"
+    }
+   ],
+   "net_amount": "1440.00",
+   "tax_amount": "144.00",
+   "total_amount": "1584.00",
+   "status": "VERIFIED",
+   "source_owner_id": "ORGANIZATION-0001",
+   "issuer_id": "ORGANIZATION-0015",
+   "verification_authority_id": "ORGANIZATION-0001",
+   "related_document_ids": [
+    "COMMERCIAL-DOCUMENT-0003"
+   ]
+  },
+  {
+   "id": "COMMERCIAL-DOCUMENT-0005",
+   "document_type": "INVOICE",
+   "document_ref": "INV-0005",
+   "supplier_id": "ORGANIZATION-0030",
+   "buyer_id": "ORGANIZATION-0018",
+   "issued_on": "2026-08-11",
+   "currency": "USD",
+   "lines": [
+    {
+     "line_no": 1,
+     "description": "Skin whitening cream, 50 ml",
+     "quantity": 60,
+     "unit_price": "4.00",
+     "net_amount": "240.00"
+    }
+   ],
+   "net_amount": "240.00",
+   "tax_amount": "24.00",
+   "total_amount": "264.00",
+   "status": "REJECTED",
+   "source_owner_id": "ORGANIZATION-0001",
+   "issuer_id": "ORGANIZATION-0030",
+   "verification_authority_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "COMMERCIAL-DOCUMENT-0006",
+   "document_type": "INVOICE",
+   "document_ref": "INV-0006",
+   "supplier_id": "ORGANIZATION-0016",
+   "buyer_id": "ORGANIZATION-0018",
+   "issued_on": "2026-10-01",
+   "currency": "USD",
+   "lines": [
+    {
+     "line_no": 1,
+     "description": "Fish sauce, 700 ml",
+     "quantity": 300,
+     "unit_price": "1.00",
+     "net_amount": "300.00"
+    }
+   ],
+   "net_amount": "300.00",
+   "tax_amount": "30.00",
+   "total_amount": "330.00",
+   "status": "DRAFT",
+   "source_owner_id": "ORGANIZATION-0001",
+   "issuer_id": "ORGANIZATION-0016",
+   "verification_authority_id": "ORGANIZATION-0001"
+  }
+ ]
+}

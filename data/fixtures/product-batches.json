@@ -1,0 +1,60 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "PRODUCT-BATCH-0001",
+   "product_id": "PRODUCT-0001",
+   "batch_ref": "BATCH-0001",
+   "manufactured_on": "2026-08-01",
+   "expires_on": "2028-08-01",
+   "status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-BATCH-0002",
+   "product_id": "PRODUCT-0002",
+   "batch_ref": "BATCH-0002",
+   "manufactured_on": "2026-05-10",
+   "expires_on": "2027-11-10",
+   "status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-BATCH-0003",
+   "product_id": "PRODUCT-0002",
+   "batch_ref": "BATCH-0003",
+   "manufactured_on": "2026-06-02",
+   "expires_on": "2027-12-02",
+   "status": "RECALLED",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-BATCH-0004",
+   "product_id": "PRODUCT-0004",
+   "batch_ref": "BATCH-0004",
+   "manufactured_on": "2026-03-15",
+   "expires_on": "2028-03-15",
+   "status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-BATCH-0005",
+   "product_id": "PRODUCT-0005",
+   "batch_ref": "BATCH-0005",
+   "manufactured_on": "2025-11-30",
+   "expires_on": "2026-11-30",
+   "status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-BATCH-0006",
+   "product_id": "PRODUCT-0003",
+   "batch_ref": "BATCH-0006",
+   "manufactured_on": "2026-02-01",
+   "expires_on": "2027-02-01",
+   "status": "UNKNOWN",
+   "source_owner_id": "ORGANIZATION-0002"
+  }
+ ]
+}

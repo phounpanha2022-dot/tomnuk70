@@ -1,0 +1,72 @@
+import type { HopStatus } from "../provenance.ts";
+import type { FindingCode, Verdict } from "../trust/verdict.ts";
+
+type Params = Record<string, string>;
+
+export const en = {
+  appTagline: "Is it real, is it safe, where did it come from?",
+  searchLabel: "Product code (on the pack or QR)",
+  batchLabel: "Batch number (optional)",
+  check: "Check",
+  tryThese: "Try a product",
+  verdict: {
+    verified: "Verified by the ministries",
+    caution: "Check before you buy",
+    avoid: "Do not buy",
+  } satisfies Record<Verdict, string>,
+  ministry: { MISTI: "MISTI · product register", MOC: "MOC · company register", MEF: "MEF/GDT · tax" },
+  findings: {
+    "product.on_record": () => "Registered with MISTI.",
+    "product.no_record": () => "Not registered with MISTI.",
+    "product.revoked": () => "MISTI has revoked this product's registration.",
+    "product.unknown": () => "MISTI holds no clear registration status.",
+    "product.not_found": () => "No product with this code exists in the MISTI register. It may be counterfeit.",
+    "batch.on_record": () => "Your batch is on record.",
+    "batch.recalled": () => "Your batch has been RECALLED.",
+    "batch.expired": (p: Params) => `Your batch expired on ${p.date}.`,
+    "batch.unknown": () => "Your batch has no clear status.",
+    "batch.not_found": (p: Params) => `Batch ${p.ref} is not on record for this product.`,
+    "batch.not_given": () => "Add the batch number from the pack for a full check.",
+    "notice.recall": () => "Open recall notice.",
+    "notice.safety_alert": () => "Open safety alert.",
+    "notice.suspect_report": () => "Under investigation after a suspect-product report.",
+    "notice.batch_scoped": (p: Params) =>
+      `An open ${p.type === "RECALL" ? "recall" : "alert"} affects some batches. Enter your batch number.`,
+    "license.active": (p: Params) => `Product licence ${p.number} valid until ${p.until}.`,
+    "license.expired": () => "Product licence has expired.",
+    "license.suspended": () => "Product licence is suspended.",
+    "license.revoked": () => "Product licence has been revoked.",
+    "license.none": () => "No product licence on record.",
+    "company.active": (p: Params) => `${p.role === "maker" ? "Maker" : "Importer"} ${p.name} is an active registered company.`,
+    "company.inactive": (p: Params) => `${p.role === "maker" ? "Maker" : "Importer"} ${p.name} is no longer active.`,
+    "company.unknown": (p: Params) => `${p.role === "maker" ? "Maker" : "Importer"} ${p.name} has no clear status.`,
+    "company.not_found": (p: Params) => `The ${p.role} is not in the company register.`,
+    "tax.active": () => "Maker is tax-registered.",
+    "tax.inactive": () => "Maker's tax registration is not active.",
+    "tax.none": () => "Maker has no tax registration on record.",
+  } satisfies Record<FindingCode, (p: Params) => string>,
+  trailTitle: "Where it came from · MEF trade documents",
+  trailEmpty: "No trade documents on record name this product.",
+  hopStatus: {
+    verified: "Verified by MEF",
+    unverified: "Not yet verified",
+    rejected: "Document rejected: ask the seller",
+  } satisfies Record<HopStatus, string>,
+  exchangeTitle: "Data exchange log",
+  exchangeIntro: "Every request this check made: which ministry, why, and the only fields kept. No personal data is requested.",
+  purpose: "Purpose",
+  fieldsKept: "Fields kept",
+  records: "records",
+  record: "Record",
+  simulated: "SIMULATED",
+  captured: "SANDBOX CAPTURE",
+  live: "LIVE SANDBOX",
+  reportCta: "Report a suspect product",
+  batchWord: "batch",
+  nav: { check: "Check", shop: "Shops", report: "Report", privacy: "Privacy" },
+  switchLang: "ភាសាខ្មែរ",
+  modeOffline: "Offline mode",
+  modeLive: "Live CamDX sandbox",
+};
+
+export type Messages = typeof en;

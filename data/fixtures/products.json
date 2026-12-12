@@ -1,0 +1,47 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "PRODUCT-0001",
+   "product_name": "Kampot black pepper, 100 g",
+   "manufacturer_id": "ORGANIZATION-0014",
+   "product_code": "PROD-0001",
+   "registration_status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-0002",
+   "product_name": "Infant formula stage 1, 400 g",
+   "manufacturer_id": "ORGANIZATION-0021",
+   "product_code": "PROD-0002",
+   "registration_status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002",
+   "importer_id": "ORGANIZATION-0015"
+  },
+  {
+   "id": "PRODUCT-0003",
+   "product_name": "Skin whitening cream, 50 ml",
+   "manufacturer_id": "ORGANIZATION-0030",
+   "product_code": "PROD-0003",
+   "registration_status": "REVOKED",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-0004",
+   "product_name": "Fish sauce, 700 ml",
+   "manufacturer_id": "ORGANIZATION-0016",
+   "product_code": "PROD-0004",
+   "registration_status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "PRODUCT-0005",
+   "product_name": "Palm sugar, 500 g",
+   "manufacturer_id": "ORGANIZATION-0017",
+   "product_code": "PROD-0005",
+   "registration_status": "ON_RECORD",
+   "source_owner_id": "ORGANIZATION-0002"
+  }
+ ]
+}

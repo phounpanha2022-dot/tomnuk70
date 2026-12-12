@@ -1,0 +1,39 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "INSPECTION-NOTICE-0001",
+   "product_id": "PRODUCT-0002",
+   "notice_type": "RECALL",
+   "issued_on": "2026-11-20",
+   "status": "OPEN",
+   "source_owner_id": "ORGANIZATION-0002",
+   "batch_id": "PRODUCT-BATCH-0003"
+  },
+  {
+   "id": "INSPECTION-NOTICE-0002",
+   "product_id": "PRODUCT-0003",
+   "notice_type": "SUSPECT_REPORT",
+   "issued_on": "2026-10-05",
+   "status": "OPEN",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "INSPECTION-NOTICE-0003",
+   "product_id": "PRODUCT-0004",
+   "notice_type": "SAFETY_ALERT",
+   "issued_on": "2026-11-28",
+   "status": "OPEN",
+   "source_owner_id": "ORGANIZATION-0002"
+  },
+  {
+   "id": "INSPECTION-NOTICE-0004",
+   "product_id": "PRODUCT-0001",
+   "notice_type": "SAFETY_ALERT",
+   "issued_on": "2026-03-01",
+   "status": "RESOLVED",
+   "source_owner_id": "ORGANIZATION-0002"
+  }
+ ]
+}

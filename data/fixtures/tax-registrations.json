@@ -1,0 +1,55 @@
+{
+ "origin": "simulated",
+ "note": "Participant-created SIMULATED records shaped to CamDX sandbox schema 0.2. Not organiser data. Replace with `npm run capture`.",
+ "items": [
+  {
+   "id": "TAX-REGISTRATION-0001",
+   "organization_id": "ORGANIZATION-0014",
+   "tin": "TIN-0001",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "TAX-REGISTRATION-0002",
+   "organization_id": "ORGANIZATION-0015",
+   "tin": "TIN-0002",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "TAX-REGISTRATION-0003",
+   "organization_id": "ORGANIZATION-0016",
+   "tin": "TIN-0003",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "TAX-REGISTRATION-0004",
+   "organization_id": "ORGANIZATION-0017",
+   "tin": "TIN-0004",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "TAX-REGISTRATION-0005",
+   "organization_id": "ORGANIZATION-0018",
+   "tin": "TIN-0005",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "TAX-REGISTRATION-0006",
+   "organization_id": "ORGANIZATION-0021",
+   "tin": "TIN-0006",
+   "status": "ACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  },
+  {
+   "id": "TAX-REGISTRATION-0007",
+   "organization_id": "ORGANIZATION-0030",
+   "tin": "TIN-0007",
+   "status": "INACTIVE",
+   "source_owner_id": "ORGANIZATION-0001"
+  }
+ ]
+}
